@@ -1,0 +1,26 @@
+{
+  "name": "FinTrack — Personal Expense Tracker",
+  "short_name": "FinTrack",
+  "description": "A responsive Personal Expense Tracker Progressive Web Application to record, categorize, budget, and analyze daily income and expenses offline and online.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#0f172a",
+  "background_color": "#0f172a",
+  "categories": ["finance", "productivity", "utilities"],
+  "icons": [
+    {
+      "src": "./assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

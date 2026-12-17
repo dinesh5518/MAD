@@ -1,0 +1,259 @@
+/* ==========================================================================
+   FinTrack Personal Expense Tracker PWA — Stylesheet
+   Palette: Dark Navy (#0f172a / #1e293b), Crisp Surface, Emerald (#10b981)
+   ========================================================================== */
+
+:root {
+  --navy-900: #0f172a;
+  --navy-800: #1e293b;
+  --navy-700: #334155;
+  --emerald-500: #10b981;
+  --emerald-600: #059669;
+  --emerald-soft: rgba(16, 185, 129, 0.14);
+
+  --app-bg: #f1f5f9;
+  --card-bg: #ffffff;
+  --topbar-bg: rgba(255, 255, 255, 0.92);
+  --border-color: #e2e8f0;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --sidebar-width: 260px;
+}
+
+[data-theme="dark"] {
+  --app-bg: #0b1120;
+  --card-bg: #111c33;
+  --topbar-bg: rgba(17, 28, 51, 0.92);
+  --border-color: #1e293b;
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+}
+
+body {
+  background-color: var(--app-bg);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+/* ---------- Sidebar ---------- */
+.sidebar {
+  width: var(--sidebar-width);
+  min-width: var(--sidebar-width);
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: #f8fafc;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.sidebar-offcanvas {
+  width: 270px;
+  background: linear-gradient(180deg, var(--navy-900) 0%, var(--navy-800) 100%);
+  color: #f8fafc;
+}
+
+.sidebar .nav-link,
+.sidebar-offcanvas .nav-link {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  color: #cbd5e1;
+  padding: 0.72rem 1rem;
+  border-radius: 0.65rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+  border: none;
+  background: transparent;
+  text-align: left;
+  width: 100%;
+  transition: background-color 0.18s ease, color 0.18s ease, transform 0.12s ease;
+}
+
+.sidebar .nav-link:hover,
+.sidebar-offcanvas .nav-link:hover {
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #ffffff;
+}
+
+.sidebar .nav-link.active,
+.sidebar-offcanvas .nav-link.active {
+  background-color: var(--emerald-500);
+  color: #06281e;
+  font-weight: 600;
+  box-shadow: 0 6px 16px rgba(16, 185, 129, 0.28);
+}
+
+.sidebar-footer {
+  background-color: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+/* ---------- Topbar ---------- */
+.topbar {
+  background-color: var(--topbar-bg);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--border-color);
+  z-index: 1020;
+}
+
+/* ---------- Cards & Surfaces ---------- */
+.card {
+  background-color: var(--card-bg);
+  border-radius: 0.95rem;
+  border: 1px solid var(--border-color) !important;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.summary-card:hover {
+  transform: translateY(-2px);
+}
+
+.icon-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 0.75rem;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2rem;
+  flex-shrink: 0;
+}
+
+.bg-navy-subtle {
+  background-color: rgba(15, 23, 42, 0.1);
+}
+
+[data-theme="dark"] .bg-navy-subtle {
+  background-color: rgba(148, 163, 184, 0.16);
+}
+
+.text-navy {
+  color: var(--navy-900);
+}
+
+[data-theme="dark"] .text-navy {
+  color: #e2e8f0;
+}
+
+.bg-emerald-subtle {
+  background-color: var(--emerald-soft);
+}
+
+.text-emerald {
+  color: #34d399;
+}
+
+/* ---------- Custom Buttons ---------- */
+.btn-emerald {
+  background-color: var(--emerald-500);
+  border-color: var(--emerald-500);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-emerald:hover,
+.btn-emerald:focus {
+  background-color: var(--emerald-600);
+  border-color: var(--emerald-600);
+  color: #ffffff;
+}
+
+.btn-navy {
+  background-color: var(--navy-900);
+  border-color: var(--navy-900);
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.btn-navy:hover,
+.btn-navy:focus {
+  background-color: var(--navy-800);
+  border-color: var(--navy-800);
+  color: #ffffff;
+}
+
+[data-theme="dark"] .btn-navy {
+  background-color: var(--emerald-500);
+  border-color: var(--emerald-500);
+  color: #06281e;
+}
+
+/* ---------- Network Status Pill ---------- */
+.status-pill.is-online {
+  background-color: rgba(16, 185, 129, 0.15);
+  color: #059669;
+  border: 1px solid rgba(16, 185, 129, 0.35);
+}
+
+[data-theme="dark"] .status-pill.is-online {
+  color: #34d399;
+}
+
+.status-pill.is-offline {
+  background-color: rgba(239, 68, 68, 0.15);
+  color: #dc2626;
+  border: 1px solid rgba(239, 68, 68, 0.35);
+}
+
+[data-theme="dark"] .status-pill.is-offline {
+  color: #f87171;
+}
+
+/* ---------- Charts ---------- */
+.chart-container {
+  position: relative;
+  height: 290px;
+  width: 100%;
+}
+
+.chart-container-wide {
+  height: 310px;
+}
+
+/* ---------- Empty State ---------- */
+.empty-state {
+  text-align: center;
+  padding: 2.25rem 1rem;
+}
+
+/* ---------- Tables & Lists ---------- */
+[data-theme="dark"] .table-light {
+  --bs-table-bg: #172440;
+  --bs-table-color: #e2e8f0;
+  --bs-table-border-color: #1e293b;
+}
+
+.tx-category-badge {
+  font-weight: 500;
+  font-size: 0.78rem;
+  padding: 0.35rem 0.65rem;
+  border-radius: 999px;
+  background-color: rgba(100, 116, 139, 0.14);
+  color: var(--text-primary);
+}
+
+/* ---------- Budget Progress ---------- */
+.budget-progress {
+  height: 14px;
+  border-radius: 999px;
+  background-color: rgba(148, 163, 184, 0.22);
+}
+
+.budget-progress .progress-bar {
+  border-radius: 999px;
+  transition: width 0.35s ease;
+}
+
+/* ---------- Responsive Tweaks ---------- */
+@media (max-width: 575.98px) {
+  .chart-container {
+    height: 240px;
+  }
+
+  .topbar {
+    padding-top: 0.75rem !important;
+    padding-bottom: 0.75rem !important;
+  }
+}

@@ -1,0 +1,947 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-bs-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Personal Expense Tracker Progressive Web App to record, categorize, budget, and analyze daily income and expenses offline and online." />
+  <meta name="theme-color" content="#0f172a" />
+
+  <title>FinTrack — Personal Expense Tracker PWA</title>
+
+  <!-- Web App Manifest & Icons -->
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./assets/icons/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+
+  <!-- Bootstrap 5 CSS -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+  <!-- Bootstrap Icons -->
+  <link
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css"
+    rel="stylesheet"
+    crossorigin="anonymous"
+  />
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="app-shell d-flex min-vh-100">
+    <!-- Desktop Sidebar -->
+    <aside class="sidebar d-none d-lg-flex flex-column justify-content-between" aria-label="Primary Navigation">
+      <div>
+        <div class="sidebar-brand d-flex align-items-center gap-2 px-3 py-4">
+          <img src="./assets/icons/icon-192.png" alt="FinTrack Logo" class="brand-logo rounded-3" width="38" height="38" />
+          <div>
+            <div class="fw-bold text-white fs-5 lh-1">FinTrack</div>
+            <small class="text-white-50">Expense PWA</small>
+          </div>
+        </div>
+
+        <nav class="nav flex-column px-2 gap-1" id="desktopNav">
+          <button type="button" class="nav-link active" data-section="dashboard">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-link" data-section="transactions">
+            <i class="bi bi-list-ul"></i>
+            <span>Transactions</span>
+          </button>
+          <button type="button" class="nav-link" data-section="add-transaction">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Add Transaction</span>
+          </button>
+          <button type="button" class="nav-link" data-section="analytics">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Analytics</span>
+          </button>
+          <button type="button" class="nav-link" data-section="budget">
+            <i class="bi bi-piggy-bank-fill"></i>
+            <span>Budget</span>
+          </button>
+          <button type="button" class="nav-link" data-section="settings">
+            <i class="bi bi-gear-fill"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer p-3 mx-2 mb-3 rounded-3">
+        <div class="d-flex align-items-center justify-content-between mb-1">
+          <small class="text-white-50">Storage</small>
+          <span class="badge bg-emerald-subtle text-emerald">LocalStorage</span>
+        </div>
+        <small class="d-block text-white-50" style="font-size: 0.75rem;">
+          Data stays on your device and works offline.
+        </small>
+      </div>
+    </aside>
+
+    <!-- Mobile / Tablet Offcanvas Navigation -->
+    <div class="offcanvas offcanvas-start sidebar-offcanvas" tabindex="-1" id="mobileSidebar" aria-labelledby="mobileSidebarLabel">
+      <div class="offcanvas-header border-bottom border-secondary-subtle">
+        <div class="d-flex align-items-center gap-2" id="mobileSidebarLabel">
+          <img src="./assets/icons/icon-192.png" alt="FinTrack Logo" class="rounded-3" width="34" height="34" />
+          <div>
+            <div class="fw-bold text-white lh-1">FinTrack</div>
+            <small class="text-white-50">Personal Expense Tracker</small>
+          </div>
+        </div>
+        <button type="button" class="btn-close btn-close-white" data-bs-dismiss="offcanvas" aria-label="Close menu"></button>
+      </div>
+      <div class="offcanvas-body px-2 py-3">
+        <nav class="nav flex-column gap-1" id="mobileNav">
+          <button type="button" class="nav-link active" data-section="dashboard">
+            <i class="bi bi-grid-1x2-fill"></i>
+            <span>Dashboard</span>
+          </button>
+          <button type="button" class="nav-link" data-section="transactions">
+            <i class="bi bi-list-ul"></i>
+            <span>Transactions</span>
+          </button>
+          <button type="button" class="nav-link" data-section="add-transaction">
+            <i class="bi bi-plus-circle-fill"></i>
+            <span>Add Transaction</span>
+          </button>
+          <button type="button" class="nav-link" data-section="analytics">
+            <i class="bi bi-bar-chart-line-fill"></i>
+            <span>Analytics</span>
+          </button>
+          <button type="button" class="nav-link" data-section="budget">
+            <i class="bi bi-piggy-bank-fill"></i>
+            <span>Budget</span>
+          </button>
+          <button type="button" class="nav-link" data-section="settings">
+            <i class="bi bi-gear-fill"></i>
+            <span>Settings</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Main Content Wrapper -->
+    <div class="main-wrapper flex-grow-1 d-flex flex-column">
+      <!-- Top Header Bar -->
+      <header class="topbar sticky-top px-3 px-md-4 py-3 d-flex align-items-center justify-content-between gap-2">
+        <div class="d-flex align-items-center gap-3">
+          <button
+            class="btn btn-outline-secondary d-lg-none"
+            type="button"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#mobileSidebar"
+            aria-controls="mobileSidebar"
+            aria-label="Open navigation menu"
+          >
+            <i class="bi bi-list fs-5"></i>
+          </button>
+          <div>
+            <h1 class="h5 mb-0 fw-bold" id="pageTitle">Dashboard</h1>
+            <p class="text-muted small mb-0 d-none d-sm-block" id="pageSubtitle">
+              Overview of your financial balance, income, and expenses
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex align-items-center gap-2 flex-wrap justify-content-end">
+          <!-- Online / Offline Status Indicator -->
+          <span
+            id="networkStatusBadge"
+            class="status-pill badge rounded-pill d-inline-flex align-items-center gap-1 px-3 py-2"
+            role="status"
+            aria-live="polite"
+          >
+            <i class="bi bi-wifi"></i>
+            <span>Online</span>
+          </span>
+
+          <!-- PWA Install Button (shown when installable) -->
+          <button
+            type="button"
+            id="installAppBtn"
+            class="btn btn-sm btn-emerald d-none align-items-center gap-1"
+          >
+            <i class="bi bi-download"></i>
+            <span class="d-none d-sm-inline">Install App</span>
+          </button>
+
+          <!-- Quick Add Button -->
+          <button
+            type="button"
+            class="btn btn-sm btn-navy d-none d-md-inline-flex align-items-center gap-1"
+            id="quickAddBtn"
+          >
+            <i class="bi bi-plus-lg"></i>
+            <span>Add Transaction</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- Main Section Container -->
+      <main class="container-fluid px-3 px-md-4 py-4 flex-grow-1">
+        <!-- ==================== 1. DASHBOARD ==================== -->
+        <section id="section-dashboard" class="app-section">
+          <!-- Summary KPI Cards -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card summary-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <span class="text-muted small fw-medium">Total Balance</span>
+                      <h2 class="h4 fw-bold mt-1 mb-0" id="dashTotalBalance">₹0.00</h2>
+                    </div>
+                    <div class="icon-box bg-navy-subtle text-navy">
+                      <i class="bi bi-wallet2"></i>
+                    </div>
+                  </div>
+                  <small class="text-muted d-block mt-2">Income minus expenses</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card summary-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <span class="text-muted small fw-medium">Total Income</span>
+                      <h2 class="h4 fw-bold mt-1 mb-0 text-success" id="dashTotalIncome">₹0.00</h2>
+                    </div>
+                    <div class="icon-box bg-success-subtle text-success">
+                      <i class="bi bi-arrow-down-left-circle"></i>
+                    </div>
+                  </div>
+                  <small class="text-muted d-block mt-2" id="dashIncomeCount">0 income entries</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card summary-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <span class="text-muted small fw-medium">Total Expenses</span>
+                      <h2 class="h4 fw-bold mt-1 mb-0 text-danger" id="dashTotalExpenses">₹0.00</h2>
+                    </div>
+                    <div class="icon-box bg-danger-subtle text-danger">
+                      <i class="bi bi-arrow-up-right-circle"></i>
+                    </div>
+                  </div>
+                  <small class="text-muted d-block mt-2" id="dashExpenseCount">0 expense entries</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-sm-6 col-xl-3">
+              <div class="card summary-card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <div class="d-flex justify-content-between align-items-start">
+                    <div>
+                      <span class="text-muted small fw-medium">Current Month Expenses</span>
+                      <h2 class="h4 fw-bold mt-1 mb-0" id="dashMonthExpenses">₹0.00</h2>
+                    </div>
+                    <div class="icon-box bg-warning-subtle text-warning">
+                      <i class="bi bi-calendar-event"></i>
+                    </div>
+                  </div>
+                  <small class="text-muted d-block mt-2" id="dashCurrentMonthLabel">This month</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard Charts Row -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-xl-7">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-3 px-3 d-flex justify-content-between align-items-center">
+                  <div>
+                    <h3 class="h6 fw-bold mb-0">Monthly Expense Overview</h3>
+                    <small class="text-muted">Expenses across recent months</small>
+                  </div>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container" id="dashMonthlyChartWrap">
+                    <canvas id="dashboardMonthlyChart" aria-label="Monthly Expense Overview Chart"></canvas>
+                  </div>
+                  <div class="empty-state d-none" id="dashMonthlyEmpty">
+                    <i class="bi bi-bar-chart fs-1 text-muted"></i>
+                    <p class="mb-0 mt-2 fw-medium">No expense data yet</p>
+                    <small class="text-muted">Add an expense transaction to visualize monthly spending.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-3 px-3">
+                  <h3 class="h6 fw-bold mb-0">Expense Distribution by Category</h3>
+                  <small class="text-muted">Breakdown of all recorded expenses</small>
+                </div>
+                <div class="card-body d-flex flex-column justify-content-center">
+                  <div class="chart-container" id="dashCategoryChartWrap">
+                    <canvas id="dashboardCategoryChart" aria-label="Expense Distribution by Category Chart"></canvas>
+                  </div>
+                  <div class="empty-state d-none" id="dashCategoryEmpty">
+                    <i class="bi bi-pie-chart fs-1 text-muted"></i>
+                    <p class="mb-0 mt-2 fw-medium">No category breakdown yet</p>
+                    <small class="text-muted">Record expenses to view category proportions.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Recent Transactions -->
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h3 class="h6 fw-bold mb-0">Recent Transactions</h3>
+                <small class="text-muted">Your latest 5 recorded entries</small>
+              </div>
+              <button type="button" class="btn btn-sm btn-outline-secondary" id="viewAllTxBtn">
+                View All <i class="bi bi-arrow-right ms-1"></i>
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div id="recentTransactionsList" class="list-group list-group-flush"></div>
+              <div class="empty-state py-5 d-none" id="recentTxEmpty">
+                <i class="bi bi-receipt fs-1 text-muted"></i>
+                <p class="mb-1 mt-2 fw-semibold">No transactions recorded yet</p>
+                <p class="text-muted small mb-3">Start by adding your first income or expense transaction.</p>
+                <button type="button" class="btn btn-emerald btn-sm" id="emptyAddTxBtn">
+                  <i class="bi bi-plus-circle me-1"></i> Add First Transaction
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 2. TRANSACTIONS ==================== -->
+        <section id="section-transactions" class="app-section d-none">
+          <!-- Filters Card -->
+          <div class="card border-0 shadow-sm mb-4">
+            <div class="card-body">
+              <div class="row g-3 align-items-end">
+                <div class="col-12 col-md-4 col-lg-3">
+                  <label for="searchInput" class="form-label small fw-semibold">Search by Title</label>
+                  <div class="input-group">
+                    <span class="input-group-text"><i class="bi bi-search"></i></span>
+                    <input
+                      type="text"
+                      class="form-control"
+                      id="searchInput"
+                      placeholder="e.g., Groceries, Salary..."
+                    />
+                  </div>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-2">
+                  <label for="filterType" class="form-label small fw-semibold">Type</label>
+                  <select class="form-select" id="filterType">
+                    <option value="all">All Types</option>
+                    <option value="income">Income</option>
+                    <option value="expense">Expense</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-4 col-lg-3">
+                  <label for="filterCategory" class="form-label small fw-semibold">Category</label>
+                  <select class="form-select" id="filterCategory">
+                    <option value="all">All Categories</option>
+                  </select>
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-2">
+                  <label for="filterDate" class="form-label small fw-semibold">Date</label>
+                  <input type="date" class="form-control" id="filterDate" />
+                </div>
+
+                <div class="col-6 col-md-6 col-lg-2 d-grid">
+                  <button type="button" class="btn btn-outline-secondary" id="resetFiltersBtn">
+                    <i class="bi bi-arrow-counterclockwise me-1"></i> Reset
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Transactions List / Table -->
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3 px-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+              <div>
+                <h3 class="h6 fw-bold mb-0">All Transactions</h3>
+                <small class="text-muted" id="txResultCount">Showing 0 transactions</small>
+              </div>
+              <button type="button" class="btn btn-sm btn-emerald" id="txPageAddBtn">
+                <i class="bi bi-plus-lg me-1"></i> New Transaction
+              </button>
+            </div>
+            <div class="card-body p-0">
+              <div class="table-responsive" id="transactionsTableWrap">
+                <table class="table table-hover align-middle mb-0">
+                  <thead class="table-light">
+                    <tr>
+                      <th scope="col">Title</th>
+                      <th scope="col">Category</th>
+                      <th scope="col">Type</th>
+                      <th scope="col">Date</th>
+                      <th scope="col" class="text-end">Amount</th>
+                      <th scope="col" class="text-end">Actions</th>
+                    </tr>
+                  </thead>
+                  <tbody id="transactionsTableBody"></tbody>
+                </table>
+              </div>
+
+              <div class="empty-state py-5 d-none" id="transactionsEmpty">
+                <i class="bi bi-inbox fs-1 text-muted"></i>
+                <p class="mb-1 mt-2 fw-semibold" id="transactionsEmptyTitle">No transactions found</p>
+                <small class="text-muted" id="transactionsEmptyDesc">
+                  Add a transaction or adjust your search filters.
+                </small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 3. ADD TRANSACTION ==================== -->
+        <section id="section-add-transaction" class="app-section d-none">
+          <div class="row justify-content-center">
+            <div class="col-12 col-lg-8 col-xl-7">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h2 class="h5 fw-bold mb-1">Record New Transaction</h2>
+                  <p class="text-muted small mb-0">
+                    Add an income or expense entry. All dashboard charts and budgets update automatically.
+                  </p>
+                </div>
+                <div class="card-body p-4">
+                  <form id="transactionForm" novalidate>
+                    <!-- Transaction Type Toggle -->
+                    <div class="mb-4">
+                      <label class="form-label fw-semibold d-block">Transaction Type <span class="text-danger">*</span></label>
+                      <div class="btn-group w-100" role="group" aria-label="Transaction Type">
+                        <input type="radio" class="btn-check" name="txType" id="typeExpense" value="expense" checked />
+                        <label class="btn btn-outline-danger py-2 fw-semibold" for="typeExpense">
+                          <i class="bi bi-arrow-up-right-circle me-1"></i> Expense
+                        </label>
+
+                        <input type="radio" class="btn-check" name="txType" id="typeIncome" value="income" />
+                        <label class="btn btn-outline-success py-2 fw-semibold" for="typeIncome">
+                          <i class="bi bi-arrow-down-left-circle me-1"></i> Income
+                        </label>
+                      </div>
+                    </div>
+
+                    <div class="row g-3">
+                      <!-- Title -->
+                      <div class="col-12 col-md-7">
+                        <label for="txTitle" class="form-label fw-semibold">
+                          Transaction Title <span class="text-danger">*</span>
+                        </label>
+                        <input
+                          type="text"
+                          class="form-control"
+                          id="txTitle"
+                          placeholder="e.g., Lunch, Monthly Salary, Bus Pass"
+                          maxlength="80"
+                          required
+                        />
+                        <div class="invalid-feedback">Please enter a valid transaction title (at least 2 characters).</div>
+                      </div>
+
+                      <!-- Amount -->
+                      <div class="col-12 col-md-5">
+                        <label for="txAmount" class="form-label fw-semibold">
+                          Amount <span class="text-danger">*</span>
+                        </label>
+                        <div class="input-group has-validation">
+                          <span class="input-group-text currency-symbol-addon">₹</span>
+                          <input
+                            type="number"
+                            class="form-control"
+                            id="txAmount"
+                            placeholder="0.00"
+                            step="0.01"
+                            min="0.01"
+                            required
+                          />
+                          <div class="invalid-feedback">Please enter a positive amount greater than 0.</div>
+                        </div>
+                      </div>
+
+                      <!-- Category -->
+                      <div class="col-12 col-md-6">
+                        <label for="txCategory" class="form-label fw-semibold">
+                          Category <span class="text-danger">*</span>
+                        </label>
+                        <select class="form-select" id="txCategory" required></select>
+                        <div class="invalid-feedback">Please select a category.</div>
+                      </div>
+
+                      <!-- Date -->
+                      <div class="col-12 col-md-6">
+                        <label for="txDate" class="form-label fw-semibold">
+                          Date <span class="text-danger">*</span>
+                        </label>
+                        <input type="date" class="form-control" id="txDate" required />
+                        <div class="invalid-feedback">Please choose a valid transaction date.</div>
+                      </div>
+
+                      <!-- Description -->
+                      <div class="col-12">
+                        <label for="txDescription" class="form-label fw-semibold">
+                          Description <span class="text-muted fw-normal">(Optional)</span>
+                        </label>
+                        <textarea
+                          class="form-control"
+                          id="txDescription"
+                          rows="3"
+                          maxlength="250"
+                          placeholder="Add notes, vendor name, or payment method..."
+                        ></textarea>
+                      </div>
+                    </div>
+
+                    <div class="d-flex justify-content-end gap-2 mt-4">
+                      <button type="reset" class="btn btn-outline-secondary" id="resetTxFormBtn">
+                        Clear Form
+                      </button>
+                      <button type="submit" class="btn btn-emerald px-4">
+                        <i class="bi bi-check-circle me-1"></i> Save Transaction
+                      </button>
+                    </div>
+                  </form>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 4. ANALYTICS ==================== -->
+        <section id="section-analytics" class="app-section d-none">
+          <!-- Analytics Summary Stats -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <span class="text-muted small fw-medium">Highest Spending Category</span>
+                  <h3 class="h5 fw-bold mt-1 mb-1" id="analyticsTopCategory">N/A</h3>
+                  <small class="text-muted" id="analyticsTopCategoryAmount">No expenses recorded yet</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <span class="text-muted small fw-medium">Total Number of Transactions</span>
+                  <h3 class="h5 fw-bold mt-1 mb-1" id="analyticsTotalCount">0</h3>
+                  <small class="text-muted" id="analyticsTypeBreakdown">0 income · 0 expenses</small>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-md-4">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-body">
+                  <span class="text-muted small fw-medium">Net Savings Rate</span>
+                  <h3 class="h5 fw-bold mt-1 mb-1" id="analyticsSavingsRate">0%</h3>
+                  <small class="text-muted" id="analyticsAvgExpense">Avg expense: ₹0.00</small>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Analytics Charts -->
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-xl-7">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-3 px-3">
+                  <h3 class="h6 fw-bold mb-0">Monthly Income vs Expenses</h3>
+                  <small class="text-muted">Comparison of monthly cash inflows and outflows</small>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container" id="analyticsBarWrap">
+                    <canvas id="analyticsIncomeExpenseChart" aria-label="Monthly Income vs Expenses Bar Chart"></canvas>
+                  </div>
+                  <div class="empty-state d-none" id="analyticsBarEmpty">
+                    <i class="bi bi-bar-chart-steps fs-1 text-muted"></i>
+                    <p class="mb-0 mt-2 fw-medium">No transactions to compare</p>
+                    <small class="text-muted">Add income and expenses to see monthly comparisons.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-xl-5">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-3 px-3">
+                  <h3 class="h6 fw-bold mb-0">Expense Distribution by Category</h3>
+                  <small class="text-muted">Share of spending across expense categories</small>
+                </div>
+                <div class="card-body">
+                  <div class="chart-container" id="analyticsDoughnutWrap">
+                    <canvas id="analyticsCategoryChart" aria-label="Expense Distribution Doughnut Chart"></canvas>
+                  </div>
+                  <div class="empty-state d-none" id="analyticsDoughnutEmpty">
+                    <i class="bi bi-pie-chart fs-1 text-muted"></i>
+                    <p class="mb-0 mt-2 fw-medium">No expenses recorded</p>
+                    <small class="text-muted">Record expense entries to inspect category breakdown.</small>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card border-0 shadow-sm">
+            <div class="card-header bg-transparent border-0 pt-3 px-3">
+              <h3 class="h6 fw-bold mb-0">Monthly Spending Trends</h3>
+              <small class="text-muted">Expense trend over time</small>
+            </div>
+            <div class="card-body">
+              <div class="chart-container chart-container-wide" id="analyticsLineWrap">
+                <canvas id="analyticsTrendChart" aria-label="Monthly Spending Trends Line Chart"></canvas>
+              </div>
+              <div class="empty-state d-none" id="analyticsLineEmpty">
+                <i class="bi bi-graph-up fs-1 text-muted"></i>
+                <p class="mb-0 mt-2 fw-medium">No spending trend available</p>
+                <small class="text-muted">Expense transactions will populate your monthly trend line.</small>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 5. BUDGET ==================== -->
+        <section id="section-budget" class="app-section d-none">
+          <div class="row g-4">
+            <div class="col-12 col-lg-5">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h2 class="h5 fw-bold mb-1">Monthly Expense Budget</h2>
+                  <p class="text-muted small mb-0">
+                    Set a monthly spending target. Only expense transactions for the current month count toward your budget.
+                  </p>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <form id="budgetForm" novalidate>
+                    <label for="monthlyBudgetInput" class="form-label fw-semibold">
+                      Monthly Budget Limit <span class="text-danger">*</span>
+                    </label>
+                    <div class="input-group has-validation mb-3">
+                      <span class="input-group-text currency-symbol-addon">₹</span>
+                      <input
+                        type="number"
+                        class="form-control"
+                        id="monthlyBudgetInput"
+                        placeholder="e.g., 15000"
+                        min="1"
+                        step="0.01"
+                        required
+                      />
+                      <div class="invalid-feedback">Please enter a budget amount greater than 0.</div>
+                    </div>
+                    <button type="submit" class="btn btn-emerald w-100">
+                      <i class="bi bi-check2-circle me-1"></i> Save Monthly Budget
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+
+            <div class="col-12 col-lg-7">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-4 px-4 d-flex justify-content-between align-items-center">
+                  <div>
+                    <h2 class="h5 fw-bold mb-0">Budget Status</h2>
+                    <small class="text-muted" id="budgetMonthTitle">Current Month</small>
+                  </div>
+                  <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis" id="budgetPercentBadge">0% Used</span>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <!-- Budget Alerts -->
+                  <div id="budgetAlertBox" class="alert d-none mb-3" role="alert"></div>
+
+                  <div class="row g-3 mb-4">
+                    <div class="col-4">
+                      <div class="p-3 rounded-3 bg-body-tertiary">
+                        <small class="text-muted d-block">Budget</small>
+                        <strong class="fs-6" id="budgetLimitValue">Not Set</strong>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-3 rounded-3 bg-body-tertiary">
+                        <small class="text-muted d-block">Spent</small>
+                        <strong class="fs-6 text-danger" id="budgetSpentValue">₹0.00</strong>
+                      </div>
+                    </div>
+                    <div class="col-4">
+                      <div class="p-3 rounded-3 bg-body-tertiary">
+                        <small class="text-muted d-block" id="budgetRemainingLabel">Remaining</small>
+                        <strong class="fs-6 text-success" id="budgetRemainingValue">₹0.00</strong>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mb-2 d-flex justify-content-between small fw-medium">
+                    <span>Monthly Budget Usage</span>
+                    <span id="budgetProgressText">0%</span>
+                  </div>
+                  <div class="progress budget-progress mb-4" role="progressbar" aria-label="Monthly budget progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100">
+                    <div class="progress-bar bg-success" id="budgetProgressBar" style="width: 0%"></div>
+                  </div>
+
+                  <h3 class="h6 fw-bold mb-2">Current Month Expenses by Category</h3>
+                  <div id="budgetCategoryList" class="list-group list-group-flush small"></div>
+                  <div class="text-muted small d-none" id="budgetCategoryEmpty">
+                    No expenses recorded for the current month yet.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- ==================== 6. SETTINGS ==================== -->
+        <section id="section-settings" class="app-section d-none">
+          <div class="row g-4">
+            <!-- Preferences -->
+            <div class="col-12 col-lg-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h2 class="h5 fw-bold mb-1">Preferences</h2>
+                  <p class="text-muted small mb-0">Customize display currency and theme appearance.</p>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <div class="mb-4">
+                    <label for="currencySelect" class="form-label fw-semibold">Display Currency</label>
+                    <select class="form-select" id="currencySelect">
+                      <option value="INR">INR (₹) — Indian Rupee</option>
+                      <option value="USD">USD ($) — US Dollar</option>
+                      <option value="EUR">EUR (€) — Euro</option>
+                      <option value="GBP">GBP (£) — British Pound</option>
+                      <option value="JPY">JPY (¥) — Japanese Yen</option>
+                    </select>
+                  </div>
+
+                  <div class="d-flex align-items-center justify-content-between p-3 rounded-3 bg-body-tertiary">
+                    <div>
+                      <div class="fw-semibold">Dark Mode</div>
+                      <small class="text-muted">Switch between Light and Dark theme</small>
+                    </div>
+                    <div class="form-check form-switch m-0">
+                      <input class="form-check-input" type="checkbox" role="switch" id="themeToggleSwitch" aria-label="Toggle Dark Mode" />
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- PWA & App Status -->
+            <div class="col-12 col-lg-6">
+              <div class="card border-0 shadow-sm h-100">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h2 class="h5 fw-bold mb-1">Application & PWA Status</h2>
+                  <p class="text-muted small mb-0">Progressive Web App runtime and installation details.</p>
+                </div>
+                <div class="card-body px-4 pb-4">
+                  <ul class="list-group list-group-flush mb-3">
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                      <span class="text-muted">Application Version</span>
+                      <span class="fw-semibold" id="appVersionText">v1.0.0</span>
+                    </li>
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                      <span class="text-muted">PWA Installation Status</span>
+                      <span class="fw-semibold" id="pwaInstallStatus">Checking...</span>
+                    </li>
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                      <span class="text-muted">Service Worker</span>
+                      <span class="fw-semibold" id="swStatusText">Checking...</span>
+                    </li>
+                    <li class="list-group-item bg-transparent px-0 d-flex justify-content-between">
+                      <span class="text-muted">Network Connection</span>
+                      <span class="fw-semibold" id="settingsNetworkStatus">Online</span>
+                    </li>
+                  </ul>
+
+                  <button type="button" class="btn btn-emerald w-100 d-none" id="settingsInstallBtn">
+                    <i class="bi bi-download me-1"></i> Install Expense Tracker App
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Data Management -->
+            <div class="col-12">
+              <div class="card border-0 shadow-sm">
+                <div class="card-header bg-transparent border-0 pt-4 px-4">
+                  <h2 class="h5 fw-bold mb-1">Data Management</h2>
+                  <p class="text-muted small mb-0">
+                    Manage your stored LocalStorage transactions. Sample data is optional and can be cleared anytime.
+                  </p>
+                </div>
+                <div class="card-body px-4 pb-4 d-flex flex-wrap gap-3 justify-content-between align-items-center">
+                  <div>
+                    <button type="button" class="btn btn-outline-primary" id="loadSampleDataBtn">
+                      <i class="bi bi-database-add me-1"></i> Load Optional Sample Data
+                    </button>
+                  </div>
+                  <div>
+                    <button type="button" class="btn btn-outline-danger" id="clearAllDataBtn">
+                      <i class="bi bi-trash3 me-1"></i> Clear All Transaction Data
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ==================== MODALS ==================== -->
+
+  <!-- Edit Transaction Modal -->
+  <div class="modal fade" id="editTransactionModal" tabindex="-1" aria-labelledby="editModalTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title fw-bold" id="editModalTitle">Edit Transaction</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <form id="editTransactionForm" novalidate>
+          <div class="modal-body">
+            <input type="hidden" id="editTxId" />
+
+            <div class="mb-3">
+              <label class="form-label fw-semibold d-block">Transaction Type</label>
+              <div class="btn-group w-100" role="group" aria-label="Edit Transaction Type">
+                <input type="radio" class="btn-check" name="editTxType" id="editTypeExpense" value="expense" />
+                <label class="btn btn-outline-danger" for="editTypeExpense">Expense</label>
+
+                <input type="radio" class="btn-check" name="editTxType" id="editTypeIncome" value="income" />
+                <label class="btn btn-outline-success" for="editTypeIncome">Income</label>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="editTxTitle" class="form-label fw-semibold">Title <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="editTxTitle" maxlength="80" required />
+              <div class="invalid-feedback">Please enter a valid title.</div>
+            </div>
+
+            <div class="row g-3 mb-3">
+              <div class="col-6">
+                <label for="editTxAmount" class="form-label fw-semibold">Amount <span class="text-danger">*</span></label>
+                <div class="input-group has-validation">
+                  <span class="input-group-text currency-symbol-addon">₹</span>
+                  <input type="number" class="form-control" id="editTxAmount" step="0.01" min="0.01" required />
+                  <div class="invalid-feedback">Enter amount &gt; 0.</div>
+                </div>
+              </div>
+              <div class="col-6">
+                <label for="editTxDate" class="form-label fw-semibold">Date <span class="text-danger">*</span></label>
+                <input type="date" class="form-control" id="editTxDate" required />
+                <div class="invalid-feedback">Choose a valid date.</div>
+              </div>
+            </div>
+
+            <div class="mb-3">
+              <label for="editTxCategory" class="form-label fw-semibold">Category <span class="text-danger">*</span></label>
+              <select class="form-select" id="editTxCategory" required></select>
+              <div class="invalid-feedback">Please select a category.</div>
+            </div>
+
+            <div class="mb-0">
+              <label for="editTxDescription" class="form-label fw-semibold">Description (Optional)</label>
+              <textarea class="form-control" id="editTxDescription" rows="2" maxlength="250"></textarea>
+            </div>
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+            <button type="submit" class="btn btn-emerald">Save Changes</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div class="modal fade" id="deleteConfirmModal" tabindex="-1" aria-labelledby="deleteModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-sm">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-danger" id="deleteModalLabel">Delete Transaction?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-1 small">Are you sure you want to delete:</p>
+          <p class="fw-semibold mb-0" id="deleteTxPreview">—</p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-sm btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-sm btn-danger" id="confirmDeleteBtn">Delete</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Clear All Data Confirmation Modal -->
+  <div class="modal fade" id="clearDataModal" tabindex="-1" aria-labelledby="clearDataModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold text-danger" id="clearDataModalLabel">Clear All Transaction Data?</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <p class="mb-0 text-muted small">
+            This will permanently delete all recorded transactions and reset your monthly budget from LocalStorage. This action cannot be undone.
+          </p>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-outline-secondary" data-bs-dismiss="modal">Cancel</button>
+          <button type="button" class="btn btn-danger" id="confirmClearDataBtn">Yes, Clear All Data</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast-container position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="appToast" class="toast align-items-center border-0" role="alert" aria-live="assertive" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body fw-medium" id="appToastMessage">Action completed.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap 5 JS Bundle -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+    crossorigin="anonymous"
+  ></script>
+  <!-- Chart.js -->
+  <script
+    src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"
+    crossorigin="anonymous"
+  ></script>
+
+  <!-- Application Scripts -->
+  <script src="./js/storage.js"></script>
+  <script src="./js/transactions.js"></script>
+  <script src="./js/dashboard.js"></script>
+  <script src="./js/analytics.js"></script>
+  <script src="./js/budget.js"></script>
+  <script src="./js/pwa.js"></script>
+  <script src="./js/app.js"></script>
+</body>
+</html>
